@@ -1,0 +1,72 @@
+{
+  "scenario_id": "entry_shock-persistent_step",
+  "title": "Persistent acoustic step after plunge",
+  "description": "Acoustic and vibration amplitudes remain shifted after the plunge transient; the synthetic ground truth is tool breakage, but the scenario remains high-uncertainty and must be escalated for human review.",
+  "expected_fault": "tool_breakage",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "high",
+  "runout_baseline": {},
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "cutting",
+    "material": "aluminum",
+    "tool_id": "endmill-4f",
+    "flute_count": 4,
+    "spindle_rpm": 12000,
+    "feed_rate": 700,
+    "load_percent": 41,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": false
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.88,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.48,
+        "crest_factor": 3.1,
+        "kurtosis": 3.5,
+        "decay_time_ms": 520,
+        "step_delta": 0.62
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.53,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.31,
+        "crest_factor": 2.8,
+        "kurtosis": 3.2,
+        "decay_time_ms": 500,
+        "step_delta": 0.55
+      }
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:entry_shock",
+    "variant:persistent_step",
+    "synthetic_only"
+  ]
+}
