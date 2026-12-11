@@ -1,11 +1,12 @@
 {
-  "project": "AssetOpsBench \u2013 AcousticsAI",
+  "project": "AssetOpsBench – AcousticsAI",
   "version": "0.2.0",
   "generated_utc": "2026-12-10",
   "files": [
     ".env.example",
     ".github/workflows/tests.yml",
     ".gitignore",
+    ".dockerignore",
     "Dockerfile",
     "README.md",
     "docker-compose.yml",
@@ -43,8 +44,8 @@
     "BUILD_MANIFEST.json"
   ],
   "verification": {
-    "pytest": "52 passed",
-    "python_compileall": "passed",
+    "pytest": "52 passed in local verification (SQLite fallback path; SQLModel was not installed in the verification environment)",
+    "python_compileall": "passed in local verification",
     "scenario_payload_validation": "10 of 10 passed; all scenario and telemetry evidence classes synthetic; all required context and sensor topology fields present",
     "api_integration_tests": "passed against FastAPI and SQLite fallback because SQLModel was unavailable in this offline execution environment; GitHub Actions installs project dependencies and exercises SQLModel implementation",
     "hardware_validation": "not performed; validation protocol and ESP32-S3 timing instrumentation scaffold added; physical board, CNC, calibrated instruments and captures required",
