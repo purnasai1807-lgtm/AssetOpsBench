@@ -1,0 +1,110 @@
+{
+  "scenario_id": "runout-asymmetry",
+  "title": "Single-flute harmonic asymmetry with stable load",
+  "description": "Harmonic ratios shifted from baseline while spindle load remains stable; ground truth runout.",
+  "expected_fault": "runout",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "medium",
+  "runout_baseline": {
+    "1x": 0.2,
+    "2x": 0.1,
+    "tooth_pass": 0.3
+  },
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "cutting",
+    "material": "aluminum",
+    "tool_id": "single-flute-cutter",
+    "flute_count": 1,
+    "spindle_rpm": 18000,
+    "feed_rate": 500,
+    "load_percent": 32,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": false
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.62,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.25,
+        "crest_factor": 2.8,
+        "kurtosis": 3.0,
+        "band_power_ratios": {
+          "1x": 0.31,
+          "2x": 0.16,
+          "tooth_pass": 0.22
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.42,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.18,
+        "crest_factor": 2.4,
+        "kurtosis": 2.8,
+        "band_power_ratios": {
+          "1x": 0.29,
+          "2x": 0.15,
+          "tooth_pass": 0.24
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "spindle_load",
+      "source_id": "load-primary",
+      "sensor_id": "load-primary",
+      "physical_location": "drive telemetry",
+      "channel_group": "load-a",
+      "physical_sensor": true,
+      "value": 32,
+      "unit": "percent",
+      "evidence_class": "synthetic"
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "spindle_load",
+      "source_id": "load-primary",
+      "sensor_id": "load-primary",
+      "physical_location": "drive telemetry",
+      "channel_group": "load-a",
+      "physical_sensor": true,
+      "value": 34,
+      "unit": "percent",
+      "evidence_class": "synthetic"
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:runout",
+    "variant:asymmetry",
+    "synthetic_only"
+  ]
+}

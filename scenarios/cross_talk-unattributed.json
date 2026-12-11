@@ -1,0 +1,80 @@
+{
+  "scenario_id": "cross_talk-unattributed",
+  "title": "Secondary harmonics without source attribution",
+  "description": "Multiple spindles are active but the primary channel has no reliable source attribution.",
+  "expected_fault": "unknown",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "high",
+  "runout_baseline": {},
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "cutting",
+    "material": "aluminum",
+    "tool_id": "endmill-4f",
+    "flute_count": 4,
+    "spindle_rpm": 12000,
+    "feed_rate": 800,
+    "load_percent": 35,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": true
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing A",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.52,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.2,
+        "crest_factor": 2.5
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block A",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.2,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.08,
+        "crest_factor": 2.0
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "spindle_load",
+      "source_id": "load-primary",
+      "sensor_id": "load-primary",
+      "physical_location": "drive telemetry A",
+      "channel_group": "load-a",
+      "physical_sensor": true,
+      "value": 35,
+      "unit": "percent",
+      "evidence_class": "synthetic"
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:cross_talk",
+    "variant:unattributed",
+    "synthetic_only"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "scenario_id": "rapid_air_cut-state_uncertain",
+  "title": "Air-cut chirp with uncertain machine state",
+  "description": "Chirp and whine are present, but controller state and load context are incomplete.",
+  "expected_fault": "unknown",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "high",
+  "runout_baseline": {},
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "unknown",
+    "material": "wood",
+    "tool_id": "endmill-2f",
+    "flute_count": 2,
+    "spindle_rpm": 16000,
+    "feed_rate": 3500,
+    "load_percent": 8,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": false
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.4,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.1,
+        "crest_factor": 4.0
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.1,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.03,
+        "crest_factor": 2.0
+      }
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:rapid_air_cut",
+    "variant:state_uncertain",
+    "synthetic_only"
+  ]
+}

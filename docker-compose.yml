@@ -1,0 +1,13 @@
+services:
+  assetopsbench:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AOB_DATABASE_URL: sqlite:////data/assetopsbench.db
+      AOB_API_KEY: ${AOB_API_KEY:-}
+    volumes:
+      - assetopsbench-data:/data
+    restart: unless-stopped
+volumes:
+  assetopsbench-data:

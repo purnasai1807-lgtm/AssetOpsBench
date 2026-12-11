@@ -1,0 +1,86 @@
+{
+  "scenario_id": "entry_shock-transient",
+  "title": "Plunge entry shock with rapid decay",
+  "description": "Sharp acoustic impulse at plunge decays within 70 ms; no persistent step.",
+  "expected_fault": "entry_shock",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "medium",
+  "runout_baseline": {},
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "cutting",
+    "material": "aluminum",
+    "tool_id": "endmill-4f",
+    "flute_count": 4,
+    "spindle_rpm": 12000,
+    "feed_rate": 700,
+    "load_percent": 38,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": false
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.92,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.31,
+        "crest_factor": 6.2,
+        "kurtosis": 8.1,
+        "decay_time_ms": 70,
+        "step_delta": 0.08
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.55,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.22,
+        "crest_factor": 3.1,
+        "kurtosis": 3.4,
+        "decay_time_ms": 75,
+        "step_delta": 0.06
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "spindle_load",
+      "source_id": "load-primary",
+      "sensor_id": "load-primary",
+      "physical_location": "drive telemetry",
+      "channel_group": "load-a",
+      "physical_sensor": true,
+      "value": 38,
+      "unit": "percent",
+      "evidence_class": "synthetic"
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:entry_shock",
+    "variant:transient",
+    "synthetic_only"
+  ]
+}

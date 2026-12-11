@@ -1,0 +1,84 @@
+{
+  "scenario_id": "sim_to_real-vfd_noise",
+  "title": "Synthetic VFD switching-noise domain shift",
+  "description": "Synthetic aluminum reference compared with a VFD-noise contaminated benchmark signal; cannot infer fault class.",
+  "expected_fault": "unknown",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "critical",
+  "runout_baseline": {},
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "cutting",
+    "material": "aluminum",
+    "tool_id": "endmill-4f",
+    "flute_count": 4,
+    "spindle_rpm": 12000,
+    "feed_rate": 800,
+    "load_percent": 40,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": false
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.9,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.35,
+        "crest_factor": 5.5,
+        "kurtosis": 6.0,
+        "band_power_ratios": {
+          "8k_12k": 0.6
+        }
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.4,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.16,
+        "crest_factor": 2.5
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "spindle_load",
+      "source_id": "load-primary",
+      "sensor_id": "load-primary",
+      "physical_location": "drive telemetry",
+      "channel_group": "load-a",
+      "physical_sensor": true,
+      "value": 40,
+      "unit": "percent",
+      "evidence_class": "synthetic"
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:sim_to_real",
+    "variant:vfd_noise",
+    "synthetic_only"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "scenario_id": "rapid_air_cut-low_load_chirp",
+  "title": "G0 rapid chirp below cutting load threshold",
+  "description": "High-frequency chirp during rapid transit with load below cutting threshold; not a cutting fault.",
+  "expected_fault": "normal",
+  "adjudication_method": "documented_synthetic_signal_construction_and_rule-based_ground_truth_review",
+  "uncertainty": "medium",
+  "runout_baseline": {},
+  "context": {
+    "machine_id": "cnc-sim-01",
+    "spindle_id": "spindle-a",
+    "mode": "rapid",
+    "material": "aluminum",
+    "tool_id": "endmill-3f",
+    "flute_count": 3,
+    "spindle_rpm": 14000,
+    "feed_rate": 5000,
+    "load_percent": 4,
+    "context_timestamp": "2026-06-15T10:30:00+00:00",
+    "other_spindles_active": false
+  },
+  "telemetry": [
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "acoustic",
+      "source_id": "mic-primary",
+      "sensor_id": "mic-primary",
+      "physical_location": "spindle housing",
+      "channel_group": "acoustic-a",
+      "physical_sensor": true,
+      "value": 0.45,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.12,
+        "crest_factor": 4.2,
+        "kurtosis": 5.0
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "vibration",
+      "source_id": "accel-primary",
+      "sensor_id": "accel-primary",
+      "physical_location": "bearing block",
+      "channel_group": "vibration-a",
+      "physical_sensor": true,
+      "value": 0.12,
+      "unit": "normalized",
+      "evidence_class": "synthetic",
+      "dsp": {
+        "rms": 0.04,
+        "crest_factor": 2.0,
+        "kurtosis": 2.5
+      }
+    },
+    {
+      "timestamp": "2026-06-15T10:30:00+00:00",
+      "machine_id": "cnc-sim-01",
+      "spindle_id": "spindle-a",
+      "modality": "spindle_load",
+      "source_id": "load-primary",
+      "sensor_id": "load-primary",
+      "physical_location": "drive telemetry",
+      "channel_group": "load-a",
+      "physical_sensor": true,
+      "value": 4,
+      "unit": "percent",
+      "evidence_class": "synthetic"
+    }
+  ],
+  "evidence_class": "synthetic",
+  "tags": [
+    "failure_mode:rapid_air_cut",
+    "variant:low_load_chirp",
+    "synthetic_only"
+  ]
+}
